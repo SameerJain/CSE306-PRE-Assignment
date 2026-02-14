@@ -1,0 +1,44 @@
+#! Template from LEX05
+# OS identification from: https://stackoverflow.com/questions/714100/os-detecting-makefile
+OS := $(shell uname -s)
+
+ifeq ($(OS), Darwin) # Mac path 
+  INCLUDE_PATH := /opt/homebrew/Cellar/criterion/2.4.1_1/include
+  LIB_PATH := /opt/homebrew/Cellar/criterion/2.4.1_1/lib
+endif
+ifeq ($(OS), Linux) # Linux path for cerf
+  ifeq ($(wildcard /util/criterion/include), /util/criterion/include)
+    INCLUDE_PATH := /util/criterion/include
+    LIB_PATH := /util/criterion/lib/x86_64-linux-gnu
+  # Adding my WSL2 Path
+  else
+    INCLUDE_PATH := /usr/include
+    LIB_PATH := /usr/lib/x86_64-linux-gnu
+  endif
+endif
+
+CC := gcc
+CFLAGS := -std=c11 -Wall
+OBJECTS := csv.o csv_functions.o
+
+csv.o: csv.c
+	$(CC) $(CFLAGS) -c csv.c
+
+csv_functions.o: csv_functions.c csv_functions.h
+	$(CC) $(CFLAGS) -I $(INCLUDE_PATH) -c csv_functions.c
+
+# Control the tests you want here
+tests.o: tests/test1.c csv_functions.h
+	$(CC) $(CFLAGS) -I $(INCLUDE_PATH) -c tests/test1.c -o tests.o
+
+csv: csv.o csv_functions.o
+	$(CC) $(CFLAGS) -o csv csv.o csv_functions.o
+
+tests: tests.o csv_functions.o
+	$(CC) $(CFLAGS) -L $(LIB_PATH) -I $(INCLUDE_PATH) -o run_tests tests.o csv_functions.o -lcriterion 
+	./run_tests
+	make clean 
+# ^^ You can change that if you want ^^
+
+clean:
+	rm -f *~ *.o csv run_tests
