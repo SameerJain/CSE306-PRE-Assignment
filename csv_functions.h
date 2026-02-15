@@ -1,11 +1,13 @@
-void display_fields(); // -f 
+void fields_flag_display(); // -f 
 
-void display_data_records(); //-r
+void records_flag_display(); //-r
 
-void treat_first_row_records(); // -h 
+void header_flag_display(); // -h 
 
-void max_field();
+void max_field_display(); //
 
-void min_field();
+void min_field_display(); //
 
-void record_fields_value();
+void mean_field_display(); //
+
+void record_fields_value(); //
