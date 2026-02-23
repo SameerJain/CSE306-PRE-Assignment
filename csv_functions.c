@@ -21,7 +21,27 @@ void header_flag_display(){
 
 } // -h 
 
-void max_field_display(){
+void max_field_display(char *fileName){
+    FILE *file = fopen(fileName, "r");
+    char line[1024]; 
+    int max=0;
+    if (file == NULL) {
+        printf("issue opening file\n");
+        return;
+    }
+
+    while (fgets(line, sizeof(line), file)) {
+        char *input = strtok(line, ","); 
+        while (input){
+            int val = atoi(input);
+            if (val> max){
+                max = val;
+            }
+            input = strtok(NULL,",");
+        }
+        }
+
+    return max;
 
 } // -max field 
 
