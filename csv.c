@@ -29,10 +29,12 @@ char *mean_field_value_input = NULL;
 char *records_field_value_input = NULL;
 char *records_search_value = NULL;
 
-void parse();
+void parse(){
+    FILE
+}
 
 //! What to do if there is a duplicate field? 
-int main (int argc, char *argv[] ){\
+int main (int argc, char *argv[] ){
 
     for (int i = 1; i < argc;i++){
 
