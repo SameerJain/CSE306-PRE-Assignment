@@ -1,14 +1,38 @@
 #include <stdio.h>
-void fields_flag_display(); // -f 
 
-void records_flag_display(); //-r
+char comma = ',';
 
-void header_flag_display(); // -h 
+void fields_flag_display(char *top_line){
+int count = 1;
 
-void max_field_display(); // -max field 
+for(int i = 0; top_line[i] !='\n';i++){
+    if (top_line[i] == comma){
+        count++;
+    } 
+}
+printf("%d\n",count);
+} // -f 
 
-void min_field_display(); // -min field 
+void records_flag_display(){
 
-void mean_field_display(); // -mean field
+} //-r
 
-void record_fields_value(); // -records field value
+void header_flag_display(){
+
+} // -h 
+
+void max_field_display(){
+
+} // -max field 
+
+void min_field_display(){
+
+} // -min field 
+
+void mean_field_display(){
+
+} // -mean field
+
+void record_fields_value(){
+
+} // -records field value
