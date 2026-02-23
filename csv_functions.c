@@ -31,8 +31,7 @@ void min_field_display(){
 
 void mean_field_display(){
 
-} // -mean field
-
+} // -mean fie
 void record_fields_value(){
 
 } // -records field value
