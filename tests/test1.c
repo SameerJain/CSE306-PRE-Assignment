@@ -23,25 +23,25 @@ void run_records_flag_test(char *file, char *expected){ //test -r
 }
 
 void run_header_flag_test(){ //test -h
-    ;
+   
 }
 
 void run_max_flag_test(char *file, int index, char* expected){
-    ;
+
 }
 
 void run_min_test(){
-    ;
+   
 }
 
 void run_mean_test(){
-    ;
+   
 }
 
 Test(parsing, Flag1){
-    run_fields_flag_test("05020004-eng.csv", "8");
+    run_fields_flag_test("tests/testingdata/05020004-eng.csv", "8");
 }
 
 Test(parsing, Records1){
-    run_records_flag_test("05020004-eng.csv", "820");
+    run_records_flag_test("tests/testingdata/05020004-eng.csv", "820");
 }
