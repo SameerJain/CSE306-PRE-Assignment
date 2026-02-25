@@ -1,4 +1,8 @@
 #include <stdio.h>
+#include <limits.h>
+#include <stdlib.h>
+#include <ctype.h>
+#include <float.h>
 
 char comma = ',';
 
@@ -21,21 +25,34 @@ void header_flag_display(){
 
 } // -h 
 
-int max_field_display(int field, char *fileName){
+
+
+
+double max_field_display(int field, char *fileName){
     FILE *file = fopen(fileName, "r");
     char line[1024]; 
-    int max=0;
+    double max = -DBL_MAX;
+
     if (file == NULL) {
         printf("issue opening file\n");
-        return -1;
+        return EXIT_FAILURE;
     }
     while (fgets(line, sizeof(line), file)) {
         char *input = strtok(line, ","); 
         // isolate correct field
         int currentField = 0;
         while (input){
+            // check if field is number and if not return exit failure
             if (currentField == field){
-                int val = atoi(input);
+                
+                char *ptr;
+                double val = strtod(input, &ptr);
+                if (ptr ==input){
+                    printf("field is not a number\n");
+                    fclose(file);
+                    return EXIT_FAILURE;
+                }
+
                 if (val> max){
                     max = val;
                 }
@@ -50,27 +67,66 @@ int max_field_display(int field, char *fileName){
 
 } // -max field 
 
-void min_field_display(char *fileName){
+double min_field_display(int field, char *fileName){
+    FILE *file = fopen(fileName, "r");
+    char line[1024]; 
+    double min = DBL_MAX;
+    if (file == NULL) {
+        printf("issue opening file\n");
+        return EXIT_FAILURE;
+    }
+    while (fgets(line, sizeof(line), file)) {
+        char *input = strtok(line, ","); 
+        // isolate correct field
+        int currentField = 0;
+        while (input){
+            if (currentField == field){
+                
+                char *ptr;
+                double val = strtod(input, &ptr);
+                if (ptr ==input){
+                    printf("field is not a number\n");
+                    fclose(file);
+                    return EXIT_FAILURE;
+                }
+                if (val< min){
+                    min = val;
+                }
+                break;
+            }
+            currentField++; 
+            input = strtok(NULL,",");
+        }
+        }
+    fclose(file);
+    return min;
 
 
 } // -min field 
 
-int mean_field_display(int field, char *fileName){
+double mean_field_display(int field, char *fileName){
         
     FILE *file = fopen(fileName, "r");
     char line[1024]; 
-    int total=0;
+    double total=0;
     int count=0;
     if (file == NULL) {
         printf("issue opening file\n");
-        return -1;
+        return EXIT_FAILURE;
     }
     while (fgets(line, sizeof(line), file)) {
         char *input = strtok(line, ","); 
         int currentField = 0;
         while (input){
             if (currentField== field){
-                int val = atoi(input);
+                
+                char *ptr;
+                double val = strtod(input, &ptr);
+                if (ptr ==input){
+                    printf("field is not a number\n");
+                    fclose(file);
+                    return EXIT_FAILURE;
+                }
                 total +=val;
                 count++;
                 break;
@@ -81,7 +137,7 @@ int mean_field_display(int field, char *fileName){
             }
         }
     fclose(file);
-    return total/count;
+    return (double)total/count;
 
 } // -mean field
 
