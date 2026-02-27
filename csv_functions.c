@@ -152,10 +152,3 @@ void record_fields_value(){
 
 } // -records field value
 
-
-int main(int argc, char const *argv[])
-{
-    max_field_display(0, "testingdata/05020004-eng.csv");
-    min_field_display(0, "testingdata/05020004-eng.csv");
-    return 0;
-}
