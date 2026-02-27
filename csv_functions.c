@@ -3,7 +3,6 @@
 #include <stdlib.h>
 #include <ctype.h>
 #include <float.h>
-#include <string.h>
 
 char comma = ',';
 
@@ -18,12 +17,23 @@ for(int i = 0; top_line[i] !='\n';i++){
 printf("%d\n",count);
 } // -f 
 
-void records_flag_display(){
+int records_flag_display(char *fileName){ // -r //count # of lines in file
+    FILE *file = fopen(fileName, "r");
+    int lines = 0;
+    int read=0;
 
-} //-r
+    read = getchar(); //make sure not empty 
+    while(read!=EOF){
+        if(read=='\n'){
+            lines=lines+1;
+        }
+        read = getchar();
+    }
+    return lines;
+}
 
 void header_flag_display(){
-
+    
 } // -h 
 
 
@@ -38,7 +48,6 @@ double max_field_display(int field, char *fileName){
         printf("issue opening file\n");
         return EXIT_FAILURE;
     }
-    fgets(line, sizeof(line), file); 
     while (fgets(line, sizeof(line), file)) {
         char *input = strtok(line, ","); 
         // isolate correct field
@@ -64,7 +73,6 @@ double max_field_display(int field, char *fileName){
             input = strtok(NULL,",");
         }
         }
-    printf("%g\n", max);
     fclose(file);
     return max;
 
@@ -78,7 +86,6 @@ double min_field_display(int field, char *fileName){
         printf("issue opening file\n");
         return EXIT_FAILURE;
     }
-    fgets(line, sizeof(line), file); // this is to skip the header placeholder
     while (fgets(line, sizeof(line), file)) {
         char *input = strtok(line, ","); 
         // isolate correct field
@@ -102,7 +109,6 @@ double min_field_display(int field, char *fileName){
             input = strtok(NULL,",");
         }
         }
-    printf("%g\n", min);
     fclose(file);
     return min;
 
@@ -119,7 +125,6 @@ double mean_field_display(int field, char *fileName){
         printf("issue opening file\n");
         return EXIT_FAILURE;
     }
-    fgets(line, sizeof(line), file); 
     while (fgets(line, sizeof(line), file)) {
         char *input = strtok(line, ","); 
         int currentField = 0;
@@ -143,7 +148,6 @@ double mean_field_display(int field, char *fileName){
             }
         }
     fclose(file);
-    printf("%g\n", total/count);
     return (double)total/count;
 
 } // -mean field
@@ -151,4 +155,3 @@ double mean_field_display(int field, char *fileName){
 void record_fields_value(){
 
 } // -records field value
-

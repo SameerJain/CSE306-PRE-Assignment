@@ -7,7 +7,7 @@
 
 const char fields_flag_input[] = "-f";
 const char records_flag_input[] = "-r";
-const char header_flag_input[] = "-h";
+const c≈rader_flag_input[] = "-h";
 const char max_field_flag_input[] = "-max";
 const char min_field_flag_input[] = "-min";
 const char mean_field_flag_input[] = "-mean";
@@ -83,3 +83,17 @@ int main (int argc, char *argv[] ){\
 
 }
 
+/*
+
+
+
+iterate through arguments passed in 
+    mark the booleans as true for all arguments passed in 
+    if there is a duplicate field, just ignore it and take the first one?
+if no file was passed in, return error 
+if the file does not end in a csv file, return an error 
+
+iterate through all of the functions based off of what was typed in as arguments 
+
+
+*/ 
