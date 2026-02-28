@@ -108,6 +108,12 @@ double max_field_display(int field, char *fileName)
     }
     while (fgets(line, sizeof(line), file))
     {
+        for (int i = 0; line[i] != '\0'; i++) {
+            if (line[i] == '\r') {
+                line[i] = '\0';
+                break;
+            }   
+        }
         char *input = strtok(line, ",");
         // isolate correct field
         int currentField = 0;
@@ -152,6 +158,12 @@ double min_field_display(int field, char *fileName)
     }
     while (fgets(line, sizeof(line), file))
     {
+      for (int i = 0; line[i] != '\0'; i++) {
+        if (line[i] == '\r') {
+          line[i] = '\0';
+          break;
+        }
+      }
         char *input = strtok(line, ",");
         // isolate correct field
         int currentField = 0;
@@ -199,19 +211,24 @@ double mean_field_display(int field, char *fileName)
     }
     while (fgets(line, sizeof(line), file))
     {
+      for (int i = 0; line[i] != '\0'; i++) {
+        if (line[i] == '\r') {
+          line[i] = '\0';
+          break;
+        }
+      }
         char *input = strtok(line, ",");
         int currentField = 0;
         while (input)
         {
             if (currentField == field)
             {
-
                 char *ptr;
                 double val = strtod(input, &ptr);
                 if (ptr != input)
                 {
-                  total += val;
-                  count++;
+                total += val;
+                count++;
                 }
 
                 break;
