@@ -1,0 +1,26 @@
+File 'tests/test_fields.c'
+Lines executed:100.00% of 3
+Creating 'test_fields.c.gcov'
+
+File 'tests/test_helpers.c'
+Lines executed:11.43% of 35
+Creating 'test_helpers.c.gcov'
+
+File 'csv_functions.c'
+Lines executed:7.87% of 127
+Creating 'csv_functions.c.gcov'
+
+Lines executed:10.30% of 165
+File 'tests/test_fields.c'
+Lines executed:100.00% of 3
+Creating 'test_fields.c.gcov'
+
+File 'tests/test_helpers.c'
+Lines executed:11.43% of 35
+Creating 'test_helpers.c.gcov'
+
+File 'csv_functions.c'
+Lines executed:7.87% of 127
+Creating 'csv_functions.c.gcov'
+
+Lines executed:10.30% of 165

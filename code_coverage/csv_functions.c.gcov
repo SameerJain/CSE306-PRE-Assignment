@@ -1,0 +1,244 @@
+        -:    0:Source:csv_functions.c
+        -:    0:Graph:run_tests-test_fields.gcno
+        -:    0:Data:run_tests-test_fields.gcda
+        -:    0:Runs:2
+        -:    1:#include <stdio.h>
+        -:    2:#include <limits.h>
+        -:    3:#include <stdlib.h>
+        -:    4:#include <ctype.h>
+        -:    5:#include <float.h>
+        -:    6:#include <stdbool.h>
+        -:    7:#include <string.h>
+        -:    8:
+        1:    9:void fields_flag_display(char *fileName)
+        -:   10:{
+        1:   11:    FILE *file = fopen(fileName, "r");
+        1:   12:    int count = 1;
+        1:   13:    int ch = 0;
+        -:   14:
+        1:   15:    if (file == NULL)
+        -:   16:    {
+    #####:   17:        fprintf(stderr, "issue opening file\n");
+    #####:   18:        return;
+        -:   19:    }
+        -:   20:
+       63:   21:    while ((ch = fgetc(file)) != '\n' && ch != EOF)
+        -:   22:    {
+       62:   23:        if (ch == ',')
+        -:   24:        {
+        7:   25:            count = count + 1;
+        -:   26:        }
+        -:   27:    }
+        -:   28:
+        1:   29:    printf("%d\n", count);
+        1:   30:    fclose(file);
+        -:   31:} // -f
+        -:   32:
+    #####:   33:int records_flag_display(char *fileName)
+        -:   34:{
+    #####:   35:    FILE *file = fopen(fileName, "r");
+    #####:   36:    int lines = 0;
+        -:   37:    int ch;
+        -:   38:
+    #####:   39:    if (file == NULL)
+        -:   40:    {
+    #####:   41:        fprintf(stderr, "issue opening file\n");
+    #####:   42:        return -1;
+        -:   43:    }
+    #####:   44:    while ((ch = fgetc(file)) != EOF)
+        -:   45:    {
+    #####:   46:        if (ch == '\n') lines++;
+        -:   47:    }
+    #####:   48:    fclose(file);
+    #####:   49:    return lines;
+        -:   50:} // -r
+        -:   51:
+    #####:   52:int header_flag_display(char *fieldName, char *fileName)
+        -:   53:{
+    #####:   54:    FILE *file = fopen(fileName, "r");
+        -:   55:    char line[1024];
+    #####:   56:    int retIndex = 0;
+        -:   57:
+    #####:   58:    if (file == NULL)
+        -:   59:    {
+    #####:   60:        fprintf(stderr, "issue opening file\n");
+    #####:   61:        return EXIT_FAILURE;
+        -:   62:    }
+        -:   63:
+        -:   64:    // Only read the first line for the header
+    #####:   65:    if (fgets(line, sizeof(line), file))
+        -:   66:    {
+    #####:   67:        char *input = strtok(line, ",");
+    #####:   68:        int count = 0;
+    #####:   69:        while (input)
+        -:   70:        {
+    #####:   71:            if (strcmp(input, fieldName) == 0)
+        -:   72:            {
+    #####:   73:                retIndex = count;
+    #####:   74:                break;
+        -:   75:            }
+    #####:   76:            count++;
+    #####:   77:            input = strtok(NULL, ",");
+        -:   78:        }
+        -:   79:    }
+    #####:   80:    fclose(file);
+    #####:   81:    return retIndex;
+        -:   82:} // -h
+        -:   83:
+    #####:   84:double max_field_display(int field, char *fileName)
+        -:   85:{
+    #####:   86:    FILE *file = fopen(fileName, "r");
+        -:   87:    char line[1024];
+    #####:   88:    double max = -DBL_MAX;
+    #####:   89:    int found = 0;
+        -:   90:
+    #####:   91:    if (file == NULL)
+        -:   92:    {
+    #####:   93:        fprintf(stderr, "issue opening file\n");
+    #####:   94:        exit(EXIT_FAILURE);
+        -:   95:    }
+    #####:   96:    while (fgets(line, sizeof(line), file))
+        -:   97:    {
+    #####:   98:        char *input = strtok(line, ",");
+    #####:   99:        int currentField = 0;
+    #####:  100:        while (input)
+        -:  101:        {
+    #####:  102:            if (currentField == field)
+        -:  103:            {
+        -:  104:                char *ptr;
+    #####:  105:                double val = strtod(input, &ptr);
+    #####:  106:                if (ptr != input)
+        -:  107:                {
+    #####:  108:                    if (val > max) max = val;
+    #####:  109:                    found = 1;
+        -:  110:                }
+    #####:  111:                break;
+        -:  112:            }
+    #####:  113:            currentField++;
+    #####:  114:            input = strtok(NULL, ",");
+        -:  115:        }
+        -:  116:    }
+    #####:  117:    fclose(file);
+    #####:  118:    if (!found)
+        -:  119:    {
+    #####:  120:        fprintf(stderr, "no numeric data in field\n");
+    #####:  121:        exit(EXIT_FAILURE);
+        -:  122:    }
+    #####:  123:    return max;
+        -:  124:} // -max field
+        -:  125:
+    #####:  126:double min_field_display(int field, char *fileName)
+        -:  127:{
+    #####:  128:    FILE *file = fopen(fileName, "r");
+        -:  129:    char line[1024];
+    #####:  130:    double min = DBL_MAX;
+    #####:  131:    int found = 0;
+        -:  132:
+    #####:  133:    if (file == NULL)
+        -:  134:    {
+    #####:  135:        fprintf(stderr, "issue opening file\n");
+    #####:  136:        exit(EXIT_FAILURE);
+        -:  137:    }
+    #####:  138:    while (fgets(line, sizeof(line), file))
+        -:  139:    {
+    #####:  140:        char *input = strtok(line, ",");
+    #####:  141:        int currentField = 0;
+    #####:  142:        while (input)
+        -:  143:        {
+    #####:  144:            if (currentField == field)
+        -:  145:            {
+        -:  146:                char *ptr;
+    #####:  147:                double val = strtod(input, &ptr);
+    #####:  148:                if (ptr != input)
+        -:  149:                {
+    #####:  150:                    if (val < min) min = val;
+    #####:  151:                    found = 1;
+        -:  152:                }
+    #####:  153:                break;
+        -:  154:            }
+    #####:  155:            currentField++;
+    #####:  156:            input = strtok(NULL, ",");
+        -:  157:        }
+        -:  158:    }
+    #####:  159:    fclose(file);
+    #####:  160:    if (!found)
+        -:  161:    {
+    #####:  162:        fprintf(stderr, "no numeric data in field\n");
+    #####:  163:        exit(EXIT_FAILURE);
+        -:  164:    }
+    #####:  165:    return min;
+        -:  166:} // -min field
+        -:  167:
+    #####:  168:double mean_field_display(int field, char *fileName)
+        -:  169:{
+    #####:  170:    FILE *file = fopen(fileName, "r");
+        -:  171:    char line[1024];
+    #####:  172:    double total = 0;
+    #####:  173:    int count = 0;
+        -:  174:
+    #####:  175:    if (file == NULL)
+        -:  176:    {
+    #####:  177:        fprintf(stderr, "issue opening file\n");
+    #####:  178:        exit(EXIT_FAILURE);
+        -:  179:    }
+    #####:  180:    while (fgets(line, sizeof(line), file))
+        -:  181:    {
+    #####:  182:        char *input = strtok(line, ",");
+    #####:  183:        int currentField = 0;
+    #####:  184:        while (input)
+        -:  185:        {
+    #####:  186:            if (currentField == field)
+        -:  187:            {
+        -:  188:                char *ptr;
+    #####:  189:                double val = strtod(input, &ptr);
+    #####:  190:                if (ptr != input)
+        -:  191:                {
+    #####:  192:                    total += val;
+    #####:  193:                    count++;
+        -:  194:                }
+    #####:  195:                break;
+        -:  196:            }
+    #####:  197:            currentField++;
+    #####:  198:            input = strtok(NULL, ",");
+        -:  199:        }
+        -:  200:    }
+    #####:  201:    fclose(file);
+    #####:  202:    if (count == 0)
+        -:  203:    {
+    #####:  204:        fprintf(stderr, "no numeric data in field\n");
+    #####:  205:        exit(EXIT_FAILURE);
+        -:  206:    }
+    #####:  207:    return total / count;
+        -:  208:} // -mean field
+        -:  209:
+    #####:  210:void record_fields_value(char *fileName, int field, char *value)
+        -:  211:{
+    #####:  212:    FILE *file = fopen(fileName, "r");
+        -:  213:    char line[1024];
+        -:  214:
+    #####:  215:    if (file == NULL)
+        -:  216:    {
+    #####:  217:        fprintf(stderr, "issue opening file\n");
+    #####:  218:        return;
+        -:  219:    }
+        -:  220:
+    #####:  221:    while (fgets(line, sizeof(line), file))
+        -:  222:    {
+    #####:  223:        char *input = strtok(line, ",");
+    #####:  224:        int curr = 0;
+    #####:  225:        while (input != NULL)
+        -:  226:        {
+    #####:  227:            if (curr == field)
+        -:  228:            {
+    #####:  229:                if (strcmp(input, value) == 0)
+        -:  230:                {
+    #####:  231:                    printf("%s", line);
+        -:  232:                }
+    #####:  233:                break;
+        -:  234:            }
+    #####:  235:            curr++;
+    #####:  236:            input = strtok(NULL, ",");
+        -:  237:        }
+        -:  238:    }
+    #####:  239:    fclose(file);
+        -:  240:} // -records field value
