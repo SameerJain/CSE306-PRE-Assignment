@@ -43,6 +43,39 @@ int records_flag_display(char *fileName){ // -r //count # of lines in file
     return lines;
 }
 
+int header_flag_display(char *fieldName, char *fileName){
+    //takes the field name and returns an index to be used
+    
+    //reusing min/max/mean funct structure and file handling behavior
+    
+ FILE *file = fopen(fileName, "r");
+    char line[1024];
+    int retIndex=0;
+
+    if (file == NULL) {
+        printf("issue opening file\n");
+        return EXIT_FAILURE;
+    }
+    while (fgets(line, sizeof(line), file)) {
+        char *input = strtok(line, ","); 
+        int count = 0;
+        while (input){
+            if (strcmp(input, fieldName)==0){
+                //check if name matches via string instead of int
+           
+                //now set the index
+                retIndex=count;
+                break;
+            }
+            count++; 
+            input = strtok(NULL,",");
+        }
+    }
+    fclose(file);
+    return retIndex;   
+} 
+
+
 double max_field_display(int field, char *fileName){
     FILE *file = fopen(fileName, "r");
     char line[1024]; 
@@ -109,7 +142,7 @@ double min_field_display(int field, char *fileName){
                 }
                 break;
             }
-            currentField++; 
+str            currentField++; 
             input = strtok(NULL,",");
         }
         }
