@@ -6,6 +6,10 @@
 
 #define SAMPLE_CSV "tests/testingdata/05020004-eng.csv"
 
+#define testData "tests/testingdata/testData.csv"
+
+#define negativeData "tests/testingdata/negativeData.csv"
+
 void run_fields_flag_test(char *file, char *expected){ //test -f
     cr_redirect_stdout(); // For the void functions we need to check standard output 
     fields_flag_display(file);
