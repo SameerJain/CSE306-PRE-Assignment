@@ -39,7 +39,9 @@ OBJECTS := csv.o csv_functions.o
 # tests/test_records_value.c
 # tests/test_records.c
 
-TEST_FILES := tests/test_fields.c tests/test_header.c tests/test_max.c tests/test_mean.c tests/test_min.c tests/test_records_value.c tests/test_records.c 
+ALL_TEST_FILES := tests/test_fields.c tests/test_header.c tests/test_max.c tests/test_mean.c tests/test_min.c tests/test_records_value.c tests/test_records.c 
+
+TEST_LIST := tests/test_fields.c
 
 csv.o: csv.c
 	$(CC) $(CFLAGS) -c csv.c
@@ -50,11 +52,14 @@ csv_functions.o: csv_functions.c csv_functions.h
 csv: csv.o csv_functions.o
 	$(CC) $(CFLAGS) -o csv csv.o csv_functions.o
 
-tests: csv_functions.o
-	$(CC) $(CFLAGS) -L $(LIB_PATH) -I $(INCLUDE_PATH) -o run_tests $(TEST_FILES) csv_functions.o -lcriterion 
-	./run_tests
+all_tests:
+	$(foreach f,$(ALL_TEST_FILES), $(CC) $(CFLAGS) -L $(LIB_PATH) -I $(INCLUDE_PATH) -o run_tests $(f) -lcriterion && ./run_tests;)
 	make clean 
 # ^^ You can change that call to make clean if you want, for me it was getting redundant ^^
+
+tests:
+	$(foreach f,$(TEST_LIST), $(CC) $(CFLAGS) -L $(LIB_PATH) -I $(INCLUDE_PATH) -o run_tests $(f) -lcriterion && ./run_tests;)
+	make clean 
 
 clean:
 	rm -f *~ *.o csv run_tests a.out

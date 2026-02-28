@@ -1,6 +1,6 @@
 #include <criterion/criterion.h>
 #include <criterion/redirect.h>
-#include "csv_functions.c"
+#include "../csv_functions.c"
 
 //redirect code referenced from https://github.com/Snaipe/Criterion/blob/bleeding/samples/redirect.c
 
