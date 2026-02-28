@@ -14,32 +14,32 @@ void run_fields_flag_test(char *file, char *expected){ //test -f
 
 void run_records_test(char *file, char *expected){ //test -r
     cr_redirect_stdout();
-    printf("%d\n",records_flag_display(file));
+    printf("%d",records_flag_display(file));
     cr_assert_stdout_eq_str(expected);
 } // -r 
 // using cr_assert_eq() might be better for testing the non void functions 
 
 void run_header_flag_test(char *file, char *field, char * expected_index){
     cr_redirect_stdout();
-    printf("%d\n",header_flag_display(field, file));
+    printf("%d",header_flag_display(field, file));
     cr_assert_stdout_eq_str(expected_index);
 } // -h
 
 void run_max_test(char *file, int field, char* expected){
     cr_redirect_stdout();
-    printf("%g\n", max_field_display(field, file));
+    printf("%g", max_field_display(field, file));
     cr_assert_stdout_eq_str(expected);
 } // -max
 
 void run_min_test(char *file, int field, char *expected){
     cr_redirect_stdout();
-    printf("%g\n",min_field_display(field, file));
+    printf("%g",min_field_display(field, file));
     cr_assert_stdout_eq_str(expected);
 } // -min
 
 void run_mean_test(char *file, int field, char *expected) {
     cr_redirect_stdout();
-    printf("%g\n",mean_field_display(field, file));
+    printf("%g",mean_field_display(field, file));
     cr_assert_stdout_eq_str(expected);
 } // -mean
 

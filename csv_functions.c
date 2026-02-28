@@ -86,7 +86,7 @@ int header_flag_display(char *fieldName, char *fileName)
     }
     fclose(file);
     return retIndex;
-}
+} // -h
 
 double max_field_display(int field, char *fileName)
 {
