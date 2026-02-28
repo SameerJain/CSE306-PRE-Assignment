@@ -4,11 +4,6 @@
 
 //redirect code referenced from https://github.com/Snaipe/Criterion/blob/bleeding/samples/redirect.c
 
-
-Test(sample, test1) {
-    cr_assert(1 == 1);
-}
-
 void run_fields_flag_test(char *file, char *expected){ //test -f
     cr_redirect_stdout();
     fields_flag_display(file);

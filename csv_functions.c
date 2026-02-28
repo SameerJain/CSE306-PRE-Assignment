@@ -4,17 +4,27 @@
 #include <ctype.h>
 #include <float.h>
 
-char comma = ',';
 
-void fields_flag_display(char *top_line){
-int count = 1;
 
-for(int i = 0; top_line[i] !='\n';i++){
-    if (top_line[i] == comma){
-        count++;
-    } 
-}
-printf("%d\n",count);
+void fields_flag_display(char *fileName){
+    FILE *file = fopen(fileName,"r");
+    int count = 1;
+
+    if (file == NULL){
+        printf("issue opening file\n");
+        return;
+    }
+
+    int ch;
+    // Read only the first line, stop using \n
+    while ((ch = fgetc(file)) != '\n' && ch != EOF){
+        if (ch == ','){
+            count ++;
+        }
+    }
+
+    printf("%d\n",count);
+    fclose(file);
 } // -f 
 
 int records_flag_display(char *fileName){ // -r //count # of lines in file
@@ -29,15 +39,9 @@ int records_flag_display(char *fileName){ // -r //count # of lines in file
         }
         read = getchar();
     }
+    fclose(file);
     return lines;
 }
-
-void header_flag_display(){
-    
-} // -h 
-
-
-
 
 double max_field_display(int field, char *fileName){
     FILE *file = fopen(fileName, "r");
@@ -55,7 +59,7 @@ double max_field_display(int field, char *fileName){
         while (input){
             // check if field is number and if not return exit failure
             if (currentField == field){
-                
+
                 char *ptr;
                 double val = strtod(input, &ptr);
                 if (ptr ==input){
@@ -153,5 +157,17 @@ double mean_field_display(int field, char *fileName){
 } // -mean field
 
 void record_fields_value(){
+    FILE *file fopen(fileName, "r");
+    char line[1024];
+    
+    if (file == NULL){
+        printf("issue opening file\n");
+        return;
+    }
 
+    while (fgets(line,sizeof(line), file)){
+        
+    }
+
+    fclose(file);
 } // -records field value
