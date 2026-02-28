@@ -44,7 +44,7 @@ void run_min_test(char *file, int field, char *expected){
 
 void run_mean_test(char *file, int field, char *expected) {
     cr_redirect_stdout();
-    printf("%g",mean_field_display(field, file));
+    printf("%.2f", mean_field_display(field, file));
     fflush(stdout);
     cr_assert_stdout_eq_str(expected);
 } // -mean
