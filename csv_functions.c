@@ -3,23 +3,23 @@
 #include <stdlib.h>
 #include <ctype.h>
 #include <float.h>
-
+#include <stdbool.h>
 
 
 void fields_flag_display(char *fileName){
     FILE *file = fopen(fileName,"r");
     int count = 1;
+    int ch = NULL;
 
     if (file == NULL){
         printf("issue opening file\n");
-        return;
+        return EXIT_FAILURE;
     }
 
-    int ch;
     // Read only the first line, stop using \n
     while ((ch = fgetc(file)) != '\n' && ch != EOF){
         if (ch == ','){
-            count ++;
+            count = count + 1;
         }
     }
 
@@ -156,18 +156,29 @@ double mean_field_display(int field, char *fileName){
 
 } // -mean field
 
-void record_fields_value(){
-    FILE *file fopen(fileName, "r");
+void record_fields_value(char *fileName, int field, char *value){
+    FILE *file = fopen(fileName, "r");
     char line[1024];
-    
+
     if (file == NULL){
         printf("issue opening file\n");
         return;
     }
 
     while (fgets(line,sizeof(line), file)){
-        
-    }
+        char *input = strtok(line,","); // double quotes since we MUST pass a string not a char
+        int curr = 0;
+        while (input != NULL){
+            if (curr == field){
 
+                    if (strcmp(input,value) == 0){
+                        printf("%s",line);
+                    }
+                    break; // so we dont already add fields unneccessarily
+                }
+            curr++;
+            input = strtok(NULL,",");
+        }
+    }
     fclose(file);
 } // -records field value
