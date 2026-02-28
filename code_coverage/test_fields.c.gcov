@@ -1,0 +1,17 @@
+        -:    0:Source:tests/test_fields.c
+        -:    0:Graph:run_tests-test_fields.gcno
+        -:    0:Data:run_tests-test_fields.gcda
+        -:    0:Runs:2
+        -:    1:#include "test_helpers.c"
+        -:    2:#include <criterion/criterion.h>
+        -:    3:
+        -:    4:// Tests for -f 
+        -:    5:
+       2*:    6:Test(fields, standard) { run_fields_flag_test(SAMPLE_CSV, "8\n"); }
+------------------
+fields_standard_impl:
+       1*:    6:Test(fields, standard) { run_fields_flag_test(SAMPLE_CSV, "8\n"); }
+------------------
+fields_standard_jmp:
+        1:    6:Test(fields, standard) { run_fields_flag_test(SAMPLE_CSV, "8\n"); }
+------------------

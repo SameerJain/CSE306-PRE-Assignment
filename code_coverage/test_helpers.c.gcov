@@ -1,0 +1,59 @@
+        -:    0:Source:tests/test_helpers.c
+        -:    0:Graph:run_tests-test_fields.gcno
+        -:    0:Data:run_tests-test_fields.gcda
+        -:    0:Runs:2
+        -:    1:#include <criterion/criterion.h>
+        -:    2:#include <criterion/redirect.h>
+        -:    3:#include "../csv_functions.c"
+        -:    4:
+        -:    5://redirect code referenced from https://github.com/Snaipe/Criterion/blob/bleeding/samples/redirect.c
+        -:    6:
+        -:    7:#define SAMPLE_CSV "tests/testingdata/05020004-eng.csv"
+        -:    8:
+        1:    9:void run_fields_flag_test(char *file, char *expected){ //test -f
+        1:   10:    cr_redirect_stdout(); // For the void functions we need to check standard output 
+        1:   11:    fields_flag_display(file);
+       2*:   12:    cr_assert_stdout_eq_str(expected); // must check std output
+    #####:   13:} // -f
+        -:   14:
+    #####:   15:void run_records_test(char *file, char *expected){ //test -r
+    #####:   16:    cr_redirect_stdout();
+    #####:   17:    printf("%d",records_flag_display(file));
+    #####:   18:    cr_assert_stdout_eq_str(expected);
+    #####:   19:} // -r 
+        -:   20:// using cr_assert_eq() might be better for testing the non void functions 
+        -:   21:
+    #####:   22:void run_header_flag_test(char *file, char *field, char * expected_index){
+    #####:   23:    cr_redirect_stdout();
+    #####:   24:    printf("%d",header_flag_display(field, file));
+    #####:   25:    cr_assert_stdout_eq_str(expected_index);
+    #####:   26:} // -h
+        -:   27:
+    #####:   28:void run_max_test(char *file, int field, char* expected){
+    #####:   29:    cr_redirect_stdout();
+    #####:   30:    printf("%g", max_field_display(field, file));
+    #####:   31:    cr_assert_stdout_eq_str(expected);
+    #####:   32:} // -max
+        -:   33:
+    #####:   34:void run_min_test(char *file, int field, char *expected){
+    #####:   35:    cr_redirect_stdout();
+    #####:   36:    printf("%g",min_field_display(field, file));
+    #####:   37:    cr_assert_stdout_eq_str(expected);
+    #####:   38:} // -min
+        -:   39:
+    #####:   40:void run_mean_test(char *file, int field, char *expected) {
+    #####:   41:    cr_redirect_stdout();
+    #####:   42:    printf("%g",mean_field_display(field, file));
+    #####:   43:    cr_assert_stdout_eq_str(expected);
+    #####:   44:} // -mean
+        -:   45:
+    #####:   46:void run_records_value_test(char *file, int field, char *value, char *expected){
+    #####:   47:    cr_redirect_stdout();
+    #####:   48:    record_fields_value(file,field,value);
+    #####:   49:    cr_assert_stdout_eq_str(expected);
+    #####:   50:} // -records
+        -:   51:
+        -:   52:
+        -:   53:
+        -:   54:
+        -:   55:
