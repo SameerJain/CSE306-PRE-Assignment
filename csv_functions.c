@@ -56,12 +56,12 @@ int header_flag_display(char *fieldName, char *fileName){
                 retIndex=count;
                 break;
             }
-            currentField++; 
+            count++; 
             input = strtok(NULL,",");
         }
     }
     fclose(file);
-    return max;   
+    return retIndex;   
 } 
 
 
