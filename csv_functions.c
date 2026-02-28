@@ -5,6 +5,54 @@
 #include <float.h>
 #include <stdbool.h>
 #include <string.h>
+
+
+// literally just gonna skip every field that has a """, that field counts as non-numeric so it wont be used for any arithmatic 
+
+char *processline(char **str) {
+    char *start;
+    // if its a starting quote
+    // go until end quote and skip commas until the next fields so that we can avoid getting incorrect field values 
+    if (**str == '"') {
+        (*str)++;   
+        //printf(*str);   
+        //printf(**str);     
+        start = *str;       
+        while (**str != '"' && **str != '\0') {
+            (*str)++;
+            //
+        }
+        
+        //skip until end quote
+        if (**str == '"') {
+            **str = '\0';
+            (*str)++;     
+        }
+        if (**str == ',') {
+            (*str)++;
+        }
+
+        return start;
+    }
+    // if its not a comma just do normal
+    // go through until next comma or end of line
+
+    start = *str;
+    //printf(*str);
+    while (**str != ',' && **str != '\0') {
+        //by char
+        (*str)++;
+    }
+
+    if (**str == ',') {
+        
+        **str = '\0';
+        (*str)++;          
+    }
+
+    return start;
+}
+
 // File only contains functions and read and process the csv data.
 void fields_flag_display(char *fileName)
 {
@@ -115,7 +163,8 @@ double max_field_display(int field, char *fileName)
                 break;
             }   
         }
-        char *input = strtok(line, ",");
+        char *cur = line;
+        char *input = processline(&cur);
         // isolate correct field
         int currentField = 0;
         while (input)
@@ -134,7 +183,7 @@ double max_field_display(int field, char *fileName)
                 break;
             }
             currentField++;
-            input = strtok(NULL, ",");
+        input = processline(&cur);
         }
     }
     fclose(file);
@@ -165,7 +214,8 @@ double min_field_display(int field, char *fileName)
           break;
         }
       }
-        char *input = strtok(line, ",");
+        char *cur = line;
+        char *input = processline(&cur);
         // isolate correct field
         int currentField = 0;
         while (input)
@@ -182,7 +232,7 @@ double min_field_display(int field, char *fileName)
                 break;
             }
             currentField++;
-            input = strtok(NULL, ",");
+            input = processline(&cur);
         }
     }
 
@@ -218,7 +268,8 @@ double mean_field_display(int field, char *fileName)
           break;
         }
       }
-        char *input = strtok(line, ",");
+        char *cur = line;
+        char *input = processline(&cur);
         int currentField = 0;
         while (input)
         {
@@ -235,7 +286,7 @@ double mean_field_display(int field, char *fileName)
                 break;
             }
             currentField++;
-            input = strtok(NULL, ",");
+            input = processline(&cur);
         }
     }
     fclose(file);

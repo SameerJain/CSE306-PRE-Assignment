@@ -55,7 +55,7 @@ void parse()
     }
 
     if (mean_field_flag) {
-        printf("%g\n",mean_field_display(get_field_value(mean_field_value_input),input_file));
+        printf("%.2f\n", mean_field_display(get_field_value(mean_field_value_input), input_file));
     }
 
     if (records_field_value_flag){
