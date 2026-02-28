@@ -26,6 +26,7 @@ CC := gcc
 # Werror
 # -g
 # fsanitize=address
+# --coverage
 
 CFLAGS := -std=c11 -Wall
 OBJECTS := csv.o csv_functions.o

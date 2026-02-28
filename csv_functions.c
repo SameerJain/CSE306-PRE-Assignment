@@ -31,24 +31,25 @@ void fields_flag_display(char *fileName)
     fclose(file);
 } // -f
 
-// ! should be fgets? and what about last line?
+
 int records_flag_display(char *fileName)
 { // -r //count # of lines in file
     FILE *file = fopen(fileName, "r");
-    int lines = 0;
-    int read = 0;
+    
+    if (!file){
+        return EXIT_FAILURE;
+    }
 
-    read = getchar(); // make sure not empty
-    while (read != EOF)
-    {
-        if (read == '\n')
-        {
-            lines = lines + 1;
+    int count = 0;
+    int ch = 0;
+
+    while((ch = fgetc(file) != EOF)){
+        if (ch = "\n"){
+            count = count + 1; 
         }
-        read = getchar();
     }
     fclose(file);
-    return lines;
+    return count;
 }
 
 int header_flag_display(char *fieldName, char *fileName)

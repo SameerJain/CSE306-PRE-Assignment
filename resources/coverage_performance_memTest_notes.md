@@ -14,5 +14,3 @@ valgrind
 valgrind --leak-check=full
 
 memcheck 
-
-
