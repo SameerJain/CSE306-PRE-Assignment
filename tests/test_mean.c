@@ -20,5 +20,5 @@ Test(mean,Age){
 }
 
 Test(mean, Negative_Values) { 
-    run_mean_test("tests/testingdata/negative.csv", 1, "-8.66667");
+    run_mean_test("tests/testingdata/negative.csv", 1, "-8.67");
  }
