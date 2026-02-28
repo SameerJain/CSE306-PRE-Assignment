@@ -4,16 +4,16 @@
 #include <ctype.h>
 #include <float.h>
 #include <stdbool.h>
-
+#include <string.h>
 
 void fields_flag_display(char *fileName){
     FILE *file = fopen(fileName,"r");
     int count = 1;
-    int ch = NULL;
+    int ch = 0;
 
     if (file == NULL){
         printf("issue opening file\n");
-        return EXIT_FAILURE;
+        return; // this is a void function 
     }
 
     // Read only the first line, stop using \n
@@ -27,6 +27,7 @@ void fields_flag_display(char *fileName){
     fclose(file);
 } // -f 
 
+// ! should be fgets? and what about last line?
 int records_flag_display(char *fileName){ // -r //count # of lines in file
     FILE *file = fopen(fileName, "r");
     int lines = 0;
@@ -62,7 +63,7 @@ int header_flag_display(char *fieldName, char *fileName){
         while (input){
             if (strcmp(input, fieldName)==0){
                 //check if name matches via string instead of int
-           
+
                 //now set the index
                 retIndex=count;
                 break;
@@ -74,7 +75,6 @@ int header_flag_display(char *fieldName, char *fileName){
     fclose(file);
     return retIndex;   
 } 
-
 
 double max_field_display(int field, char *fileName){
     FILE *file = fopen(fileName, "r");
@@ -142,7 +142,7 @@ double min_field_display(int field, char *fileName){
                 }
                 break;
             }
-str            currentField++; 
+            currentField++; 
             input = strtok(NULL,",");
         }
         }
@@ -195,7 +195,7 @@ void record_fields_value(char *fileName, int field, char *value){
 
     if (file == NULL){
         printf("issue opening file\n");
-        return;
+        return; // void function
     }
 
     while (fgets(line,sizeof(line), file)){

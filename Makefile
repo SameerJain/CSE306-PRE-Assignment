@@ -38,7 +38,7 @@ tests: tests.o csv_functions.o
 	$(CC) $(CFLAGS) -L $(LIB_PATH) -I $(INCLUDE_PATH) -o run_tests tests.o csv_functions.o -lcriterion 
 	./run_tests
 	make clean 
-# ^^ You can change that if you want ^^
+# ^^ You can change that call to make clean if you want, for me it was getting redundant ^^
 
 clean:
 	rm -f *~ *.o csv run_tests

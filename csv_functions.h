@@ -1,13 +1,13 @@
-void fields_flag_display(); // -f 
+void fields_flag_display(char *fileName); // -f 
 
-void records_flag_display(); //-r
+int records_flag_display(char *fileName); //-r
 
-void header_flag_display(); // -h 
+int header_flag_display(char *fieldName,char *fileName); // -h 
 
-void max_field_display(); //
+double max_field_display(int field, char *fileName); // -max 
 
-void min_field_display(); //
+double min_field_display(int field, char *fileName); // -min 
 
-void mean_field_display(); //
+double mean_field_display(int field, char *fileName); // -mean
 
-void record_fields_value(); //
+void record_fields_value(char *fileName, int field, char *value); // -records
