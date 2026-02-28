@@ -1,8 +1,8 @@
+#include "csv_functions.c"
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <stdbool.h>
 #include <string.h>
-#include "csv_functions.c"
 
 const char fields_flag_input[] = "-f";
 const char records_flag_input[] = "-r";
@@ -28,71 +28,94 @@ char *mean_field_value_input = NULL;
 char *records_field_value_input = NULL;
 char *records_search_value = NULL;
 
-int main (int argc, char *argv[] ){
+int get_field_value(char *input)
+{
+    if (header_flag)
+    {
+        return header_flag_display(input, input_file);
+    }
+    return atoi(input);
+}
 
-    for (int i = 1; i < argc;i++){
-        if(strcmp(argv[i],fields_flag_input) == 0){
+int main(int argc, char *argv[])
+{
+
+    for (int i = 1; i < argc; i++)
+    {
+        if (strcmp(argv[i], fields_flag_input) == 0)
+        {
             fields_flag = true;
-        }  
-        else if(strcmp(argv[i],records_flag_input) == 0){
+        }
+        else if (strcmp(argv[i], records_flag_input) == 0)
+        {
             records_flag = true;
-        } 
-        else if(strcmp(argv[i],header_flag_input) == 0){
+        }
+        else if (strcmp(argv[i], header_flag_input) == 0)
+        {
             header_flag = true;
         }
-        else if(strcmp(argv[i],max_field_flag_input) == 0){
+        else if (strcmp(argv[i], max_field_flag_input) == 0)
+        {
             max_field_flag = true;
-            max_field_value_input = argv[i+1];
+            max_field_value_input = argv[i + 1];
             i++;
         }
-        else if(strcmp(argv[i],min_field_flag_input) == 0){
+        else if (strcmp(argv[i], min_field_flag_input) == 0)
+        {
             min_field_flag = true;
-            min_field_value_input = argv[i+1];
+            min_field_value_input = argv[i + 1];
             i++;
         }
-        else if(strcmp(argv[i],mean_field_flag_input) == 0){
+        else if (strcmp(argv[i], mean_field_flag_input) == 0)
+        {
             mean_field_flag = true;
-            mean_field_value_input = argv[i+1];
+            mean_field_value_input = argv[i + 1];
             i++;
         }
-        else if(strcmp(argv[i],records_field_value_flag_input) == 0){
+        else if (strcmp(argv[i], records_field_value_flag_input) == 0)
+        {
             records_field_value_flag = true;
-            records_field_value_input = argv[i+1];
-            records_search_value = argv[i+2];
-            i+=2;
+            records_field_value_input = argv[i + 1];
+            records_search_value = argv[i + 2];
+            i += 2;
         }
-        else{
+        else
+        {
             input_file = argv[i];
         }
     }
 
-    if(input_file == NULL){
+    if (input_file == NULL)
+    {
         printf("No File\n");
         return EXIT_FAILURE;
     }
 
+    // function calls to parsing
 
-    // function calls to parsing 
-
-    if (fields_flag){
+    if (fields_flag)
+    {
         fields_flag_display(input_file);
     }
 
-    if(records_flag){
-        printf("%d\n",records_flag_display(input_file));
+    if (records_flag)
+    {
+        printf("%d\n", records_flag_display(input_file));
     }
 
-    if(max_field_flag){
+    if (max_field_flag)
+    {
         int field;
-        if (header_flag){
-        field = header_flag_display(max_field_value_input,input_file);
+        if (header_flag)
+        {
+            field = header_flag_display(max_field_value_input, input_file);
         }
-        else{
-            
+        else
+        {
+            field = atoi(max_field_flag_input);
         }
+        printf("")
     }
 
-    
     return EXIT_SUCCESS;
-
 }
