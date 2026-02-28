@@ -18,6 +18,13 @@ ifeq ($(OS), Linux) # Linux path for cerf
 endif
 
 CC := gcc
+
+# Other flags reference to CFLAGS:
+# -Wextra
+# Werror
+# -g
+# fsanitize=address
+
 CFLAGS := -std=c11 -Wall
 OBJECTS := csv.o csv_functions.o
 
