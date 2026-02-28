@@ -1,0 +1,4 @@
+DATE,UBIT,DURATION,ACTIVITY & TOOL DESCRIPTION
+2/24/2026,jmcox3,2.5hrs,Criterion;implementedtest file and test structures; also, edited test files in github repo
+2/26/2026,jmcox3,1.5hrs,implemented -r flag function and additional Criterion test
+2/26/2026,jmcox3,2 hrs,implemented -h flag function and pushed changes to function branch in shared repo; created log file and log directory
