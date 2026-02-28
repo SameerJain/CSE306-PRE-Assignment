@@ -1,5 +1,5 @@
 DATE,UBIT,DURATION,ACTIVITY TOOL & DESCRIPTION
-2/23/2026, sammyalg, 1.5hr, Started foundation for three math functions (mean,min and max). Created basic functionality to read csv file and return an output
+2/23/2026, sammyalg, 1.5hr, Started foundation for three math functions (mean min and max). Created basic functionality to read csv file and return an output
 2/24/2026,sammyalg ,2hr ,finished functions max and mean and pushed to github
 2/27/2026,sammyalg,1.5hr,finished max min and mean and merged to main
 2/28/2026,sammyalg,3hr, finalized math functions added testing and created coverage memory and performance tests
