@@ -3,6 +3,6 @@
 
 // Tests for -mean
 
-test(mean,Value_Column){
+Test(mean,Value_Column){
     run_mean_test(SAMPLE_CSV,7,"10.26");
 }
