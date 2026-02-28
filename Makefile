@@ -2,7 +2,7 @@
 # OS identification from: https://stackoverflow.com/questions/714100/os-detecting-makefile
 OS := $(shell uname -s)
 
-.PHONY: all_tests tests clean
+.PHONY: all_tests tests clean coverage grof valgrind
 
 ifeq ($(OS), Darwin) # Mac path 
   INCLUDE_PATH := /opt/homebrew/Cellar/criterion/2.4.1_1/include
@@ -65,3 +65,7 @@ tests:
 
 clean:
 	rm -f *~ *.o csv run_tests a.out
+
+# coverage:
+# gprof:
+# valgrind: 
