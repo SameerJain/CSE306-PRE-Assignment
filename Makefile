@@ -41,4 +41,4 @@ tests: tests.o csv_functions.o
 # ^^ You can change that call to make clean if you want, for me it was getting redundant ^^
 
 clean:
-	rm -f *~ *.o csv run_tests
+	rm -f *~ *.o csv run_tests a.out

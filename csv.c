@@ -28,8 +28,7 @@ char *mean_field_value_input = NULL;
 char *records_field_value_input = NULL;
 char *records_search_value = NULL;
 
-int get_field_value(char *input)
-{
+int get_field_value(char *input) { // This is needed to check for the header flag, saves lots of lines of code
     if (header_flag)
     {
         return header_flag_display(input, input_file);
@@ -39,32 +38,28 @@ int get_field_value(char *input)
 
 void parse()
 {
-    if (fields_flag)
-    {
+    if (fields_flag){
         fields_flag_display(input_file);
     }
 
-    if (records_flag)
-    {
+    if (records_flag) {
         printf("%d\n", records_flag_display(input_file));
     }
 
-    if (max_field_flag)
-    {
+    if (max_field_flag){
         printf("%g\n", max_field_display(get_field_value(max_field_value_input), input_file)); // %g will get rid of any trailing zeros for better output
     }
 
-    if (min_field_flag)
-    {
-        printf("%g\n", min_field_display(get_field_value(min_field_value_input))),
+    if (min_field_flag){
+        printf("%g\n", min_field_display(get_field_value(min_field_value_input),input_file));
     }
-    if (mean_field_flag)
-    {
-        printf("")
+
+    if (mean_field_flag) {
+        printf("%g\n",mean_field_display(get_field_value(mean_field_value_input),input_file));
     }
-    if (records_field_value_flag)
-    {
-        record_fields_value(input_file, get_field(records_field_))
+
+    if (records_field_value_flag){
+        record_fields_value(input_file, get_field_value(records_field_value_input),records_search_value);
     }
 }
 
@@ -122,31 +117,7 @@ int main(int argc, char *argv[])
         return EXIT_FAILURE;
     }
 
-    // function calls to parsing
-
-    if (fields_flag)
-    {
-        fields_flag_display(input_file);
-    }
-
-    if (records_flag)
-    {
-        printf("%d\n", records_flag_display(input_file));
-    }
-
-    if (max_field_flag)
-    {
-        int field;
-        if (header_flag)
-        {
-            field = header_flag_display(max_field_value_input, input_file);
-        }
-        else
-        {
-            field = atoi(max_field_flag_input);
-        }
-        printf("")
-    }
+    parse();
 
     return EXIT_SUCCESS;
 }
