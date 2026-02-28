@@ -21,21 +21,30 @@ CC := gcc
 CFLAGS := -std=c11 -Wall
 OBJECTS := csv.o csv_functions.o
 
+# Control the tests you want here
+
+# List of files:
+# tests/test_fields.c 
+# tests/test_header.c 
+# tests/test_max.c 
+# tests/test_mean.c 
+# tests/test_min.c 
+# tests/test_records_value.c
+# tests/test_records.c
+
+TEST_FILES := tests/test_fields.c tests/test_header.c tests/test_max.c tests/test_mean.c tests/test_min.c tests/test_records_value.c tests/test_records.c 
+
 csv.o: csv.c
 	$(CC) $(CFLAGS) -c csv.c
 
 csv_functions.o: csv_functions.c csv_functions.h
 	$(CC) $(CFLAGS) -I $(INCLUDE_PATH) -c csv_functions.c
 
-# Control the tests you want here
-tests.o: tests/test1.c csv_functions.h
-	$(CC) $(CFLAGS) -I $(INCLUDE_PATH) -c tests/test1.c -o tests.o
-
 csv: csv.o csv_functions.o
 	$(CC) $(CFLAGS) -o csv csv.o csv_functions.o
 
-tests: tests.o csv_functions.o
-	$(CC) $(CFLAGS) -L $(LIB_PATH) -I $(INCLUDE_PATH) -o run_tests tests.o csv_functions.o -lcriterion 
+tests: csv_functions.o
+	$(CC) $(CFLAGS) -L $(LIB_PATH) -I $(INCLUDE_PATH) -o run_tests $(TEST_FILES) csv_functions.o -lcriterion 
 	./run_tests
 	make clean 
 # ^^ You can change that call to make clean if you want, for me it was getting redundant ^^
