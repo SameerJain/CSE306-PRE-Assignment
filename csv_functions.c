@@ -9,6 +9,16 @@
 
 // literally just gonna skip every field that has a """, that field counts as non-numeric so it wont be used for any arithmatic 
 
+char *clean_crlf(char *line){
+    for (int i = 0; line[i] != '\0'; i++) {
+        if (line[i] == '\r') {
+            line[i] = '\0';
+            break;
+            }
+    }
+    return line;
+}
+
 char *processline(char **str) {
     char *start;
     // if its a starting quote
@@ -79,7 +89,6 @@ void fields_flag_display(char *fileName)
     fclose(file);
 } // -f
 
-
 int records_flag_display(char *fileName)
 { // -r //count # of lines in file
     FILE *file = fopen(fileName, "r");
@@ -89,10 +98,10 @@ int records_flag_display(char *fileName)
     }
 
     int count = 0;
-    int ch = 0;
+    int ch;
 
-    while((ch = fgetc(file) != EOF)){
-        if (ch = "\n"){
+    while((ch = fgetc(file)) != EOF){
+        if (ch == '\n'){
             count = count + 1; 
         }
     }
@@ -117,12 +126,7 @@ int header_flag_display(char *fieldName, char *fileName)
     }
     while (fgets(line, sizeof(line), file))
     {
-        for(int i = 0;line[i] != '\0';i++){ // our sample file is crlf not lf whish means there is a \r at the end. not sure if we have time to account for both as i just realized this but this is what this loop is doing and why we need it since \0 will just remove it for us 
-            if(line[i] == '\r'){
-                line[i] = '\0'; 
-                break;
-            }
-        }
+        clean_crlf(line);
         char *input = strtok(line, ",");
         int count = 0;
         while (input)
@@ -153,16 +157,11 @@ double max_field_display(int field, char *fileName)
     if (file == NULL)
     {
         printf("issue opening file\n");
-        return EXIT_FAILURE;
+        exit(EXIT_FAILURE);
     }
     while (fgets(line, sizeof(line), file))
     {
-        for (int i = 0; line[i] != '\0'; i++) {
-            if (line[i] == '\r') {
-                line[i] = '\0';
-                break;
-            }   
-        }
+        clean_crlf(line); 
         char *cur = line;
         char *input = processline(&cur);
         // isolate correct field
@@ -204,35 +203,28 @@ double min_field_display(int field, char *fileName)
     if (file == NULL)
     {
         printf("issue opening file\n");
-        return EXIT_FAILURE;
+        exit(EXIT_FAILURE);
     }
     while (fgets(line, sizeof(line), file))
     {
-      for (int i = 0; line[i] != '\0'; i++) {
-        if (line[i] == '\r') {
-          line[i] = '\0';
+      clean_crlf(line);
+      char *cur = line;
+      char *input = processline(&cur);
+      // isolate correct field
+      int currentField = 0;
+      while (input) {
+        if (currentField == field) {
+          char *ptr;
+          double val = strtod(input, &ptr);
+          if (ptr != input) {
+            if (val < min) {
+              min = val;
+            }
+          }
           break;
         }
-      }
-        char *cur = line;
-        char *input = processline(&cur);
-        // isolate correct field
-        int currentField = 0;
-        while (input)
-        {
-            if (currentField == field)
-            {
-                char *ptr;
-                double val = strtod(input, &ptr);
-                if (ptr != input){
-                    if (val < min){
-                        min = val;
-                    }
-                }
-                break;
-            }
-            currentField++;
-            input = processline(&cur);
+        currentField++;
+        input = processline(&cur);
         }
     }
 
@@ -258,35 +250,27 @@ double mean_field_display(int field, char *fileName)
     if (file == NULL)
     {
         printf("issue opening file\n");
-        return EXIT_FAILURE;
+        exit(EXIT_FAILURE);
     }
     while (fgets(line, sizeof(line), file))
     {
-      for (int i = 0; line[i] != '\0'; i++) {
-        if (line[i] == '\r') {
-          line[i] = '\0';
+      clean_crlf(line);
+      char *cur = line;
+      char *input = processline(&cur);
+      int currentField = 0;
+      while (input) {
+        if (currentField == field) {
+          char *ptr;
+          double val = strtod(input, &ptr);
+          if (ptr != input) {
+            total += val;
+            count++;
+          }
+
           break;
         }
-      }
-        char *cur = line;
-        char *input = processline(&cur);
-        int currentField = 0;
-        while (input)
-        {
-            if (currentField == field)
-            {
-                char *ptr;
-                double val = strtod(input, &ptr);
-                if (ptr != input)
-                {
-                total += val;
-                count++;
-                }
-
-                break;
-            }
-            currentField++;
-            input = processline(&cur);
+        currentField++;
+        input = processline(&cur);
         }
     }
     fclose(file);
@@ -312,26 +296,22 @@ void record_fields_value(char *fileName, int field, char *value)
 
     while (fgets(line, sizeof(line), file))
     {
-        for (int i = 0; line[i] != '\0'; i++) {
-        if (line[i] == '\r') {
-            line[i] = '\0';
-            break;
+    clean_crlf(line);
+    char copy_line[1024]; // avoid corruption
+    strcpy(copy_line, line);
+    char *cur = line;
+    char *input = processline(
+          &cur); // double quotes since we MUST pass a string not a char
+    int curr = 0;
+    while (input != NULL) {
+        if (curr == field) {
+        if (strcmp(input, value) == 0) {
+            printf("%s\n", copy_line);
         }
-    }
-        char *input = strtok(line, ","); // double quotes since we MUST pass a string not a char
-        int curr = 0;
-        while (input != NULL)
-        {
-            if (curr == field)
-            {
-                if (strcmp(input, value) == 0)
-                {
-                    printf("%s", line);
-                }
-                break; // so we dont already add fields unneccessarily
-            }
-            curr++;
-            input = strtok(NULL, ",");
+        break; // so we dont already add fields unneccessarily
+        }
+        curr++;
+        input = processline(&cur);
         }
     }
     fclose(file);
