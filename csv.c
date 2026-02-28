@@ -37,6 +37,37 @@ int get_field_value(char *input)
     return atoi(input);
 }
 
+void parse()
+{
+    if (fields_flag)
+    {
+        fields_flag_display(input_file);
+    }
+
+    if (records_flag)
+    {
+        printf("%d\n", records_flag_display(input_file));
+    }
+
+    if (max_field_flag)
+    {
+        printf("%g\n", max_field_display(get_field_value(max_field_value_input), input_file)); // %g will get rid of any trailing zeros for better output
+    }
+
+    if (min_field_flag)
+    {
+        printf("%g\n", min_field_display(get_field_value(min_field_value_input))),
+    }
+    if (mean_field_flag)
+    {
+        printf("")
+    }
+    if (records_field_value_flag)
+    {
+        record_fields_value(input_file, get_field(records_field_))
+    }
+}
+
 int main(int argc, char *argv[])
 {
 
