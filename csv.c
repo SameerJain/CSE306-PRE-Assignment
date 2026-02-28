@@ -1,4 +1,4 @@
-#include "csv_functions.c"
+#include "csv_functions.h"
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>

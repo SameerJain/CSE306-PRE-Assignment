@@ -43,7 +43,7 @@ OBJECTS := csv.o csv_functions.o
 
 ALL_TEST_FILES := tests/test_fields.c tests/test_header.c tests/test_max.c tests/test_mean.c tests/test_min.c tests/test_records_value.c tests/test_records.c 
 
-TEST_LIST := tests/test_fields.c
+TEST_LIST := tests/test_max.c
 
 csv.o: csv.c
 	$(CC) $(CFLAGS) -c csv.c

@@ -68,6 +68,12 @@ int header_flag_display(char *fieldName, char *fileName)
     }
     while (fgets(line, sizeof(line), file))
     {
+        for(int i = 0;line[i] != '\0';i++){ // our sample file is crlf not lf whish means there is a \r at the end. not sure if we have time to account for both as i just realized this but this is what this loop is doing and why we need it since \0 will just remove it for us 
+            if(line[i] == '\r'){
+                line[i] = '\0'; 
+                break;
+            }
+        }
         char *input = strtok(line, ",");
         int count = 0;
         while (input)
@@ -83,6 +89,7 @@ int header_flag_display(char *fieldName, char *fileName)
             count++;
             input = strtok(NULL, ",");
         }
+        break; // for this you only need line 1
     }
     fclose(file);
     return retIndex;
@@ -112,16 +119,10 @@ double max_field_display(int field, char *fileName)
 
                 char *ptr;
                 double val = strtod(input, &ptr);
-                if (ptr == input)
-                {
-                    printf("field is not a number\n");
-                    fclose(file);
-                    return EXIT_FAILURE;
-                }
-
-                if (val > max)
-                {
+                if (ptr != input){
+                    if (val > max){
                     max = val;
+                    }
                 }
                 break;
             }
@@ -130,6 +131,11 @@ double max_field_display(int field, char *fileName)
         }
     }
     fclose(file);
+    if (max == -DBL_MAX){
+        printf("Field contained no numbers.\n");
+        exit(EXIT_FAILURE);
+    }
+
     return max;
 
 } // -max field
@@ -153,18 +159,12 @@ double min_field_display(int field, char *fileName)
         {
             if (currentField == field)
             {
-
                 char *ptr;
                 double val = strtod(input, &ptr);
-                if (ptr == input)
-                {
-                    printf("field is not a number\n");
-                    fclose(file);
-                    return EXIT_FAILURE;
-                }
-                if (val < min)
-                {
-                    min = val;
+                if (ptr != input){
+                    if (val < min){
+                        min = val;
+                    }
                 }
                 break;
             }
@@ -172,7 +172,15 @@ double min_field_display(int field, char *fileName)
             input = strtok(NULL, ",");
         }
     }
+
     fclose(file);
+
+    if (min == DBL_MAX) {
+      printf("field contained no numbers\n");
+      return EXIT_FAILURE;
+    }
+
+
     return min;
 
 } // -min field
@@ -200,14 +208,12 @@ double mean_field_display(int field, char *fileName)
 
                 char *ptr;
                 double val = strtod(input, &ptr);
-                if (ptr == input)
+                if (ptr != input)
                 {
-                    printf("field is not a number\n");
-                    fclose(file);
-                    return EXIT_FAILURE;
+                  total += val;
+                  count++;
                 }
-                total += val;
-                count++;
+
                 break;
             }
             currentField++;
@@ -215,6 +221,11 @@ double mean_field_display(int field, char *fileName)
         }
     }
     fclose(file);
+
+    if (count == 0){
+        printf("Field contained no numbers.\n");
+        exit(EXIT_FAILURE);
+    }
     return (double)total / count;
 
 } // -mean field
@@ -232,13 +243,18 @@ void record_fields_value(char *fileName, int field, char *value)
 
     while (fgets(line, sizeof(line), file))
     {
+        for (int i = 0; line[i] != '\0'; i++) {
+        if (line[i] == '\r') {
+            line[i] = '\0';
+            break;
+        }
+    }
         char *input = strtok(line, ","); // double quotes since we MUST pass a string not a char
         int curr = 0;
         while (input != NULL)
         {
             if (curr == field)
             {
-
                 if (strcmp(input, value) == 0)
                 {
                     printf("%s", line);
