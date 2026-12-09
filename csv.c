@@ -28,7 +28,8 @@ char *mean_field_value_input = NULL;
 char *records_field_value_input = NULL;
 char *records_search_value = NULL;
 
-int get_field_value(char *input) { // This is needed to check for the header flag, saves lots of lines of code
+int get_field_value(char *input)
+{ // This is needed to check for the header flag, saves lots of lines of code
     if (header_flag)
     {
         return header_flag_display(input, input_file);
@@ -38,34 +39,43 @@ int get_field_value(char *input) { // This is needed to check for the header fla
 
 void parse()
 {
-    if (fields_flag){
+    if (fields_flag)
+    {
         fields_flag_display(input_file);
     }
 
-    if (records_flag) {
+    if (records_flag)
+    {
         printf("%d\n", records_flag_display(input_file));
     }
 
-    if (max_field_flag){
+    if (max_field_flag)
+    {
         printf("%g\n", max_field_display(get_field_value(max_field_value_input), input_file)); // %g will get rid of any trailing zeros for better output
     }
 
-    if (min_field_flag){
-        printf("%g\n", min_field_display(get_field_value(min_field_value_input),input_file));
+    if (min_field_flag)
+    {
+        printf("%g\n", min_field_display(get_field_value(min_field_value_input), input_file));
     }
 
-    if (mean_field_flag) {
+    if (mean_field_flag)
+    {
         printf("%.2f\n", mean_field_display(get_field_value(mean_field_value_input), input_file));
     }
 
-    if (records_field_value_flag){
-        record_fields_value(input_file, get_field_value(records_field_value_input),records_search_value);
+    if (records_field_value_flag)
+    {
+        record_fields_value(input_file, get_field_value(records_field_value_input), records_search_value);
     }
 }
 
-int main(int argc, char *argv[])
+void validate_inputs()
 {
+}
 
+void process_input()
+{
     for (int i = 1; i < argc; i++)
     {
         if (strcmp(argv[i], fields_flag_input) == 0)
@@ -116,6 +126,10 @@ int main(int argc, char *argv[])
         printf("No File\n");
         return EXIT_FAILURE;
     }
+}
+
+int main(int argc, char *argv[])
+{
 
     parse();
 

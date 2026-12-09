@@ -5,9 +5,7 @@
 //redirect code referenced from https://github.com/Snaipe/Criterion/blob/bleeding/samples/redirect.c
 
 #define SAMPLE_CSV "tests/testingdata/05020004-eng.csv"
-
 #define testData "tests/testingdata/testData.csv"
-
 #define negativeData "tests/testingdata/negativeData.csv"
 
 void run_fields_flag_test(char *file, char *expected){ //test -f
@@ -61,6 +59,9 @@ void run_records_value_test(char *file, int field, char *value, char *expected){
 } // -records
 
 
-
+// 
+void run_cli_test(const char *args, const char *expected) {
+    char cmd[]
+}
 
 

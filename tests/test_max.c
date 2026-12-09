@@ -19,6 +19,4 @@ Test(max, Age){
   run_max_test(testData, 1, "35");
 }
 
-Test(max, Negative_Values) { 
-  run_max_test("tests/testingdata/negative.csv", 1, "-1");
- }
+Test(max, Negative_Values) { run_max_test(negativeData, 1, "-1"); }

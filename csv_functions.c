@@ -1,44 +1,52 @@
-#include <stdio.h>
-#include <limits.h>
-#include <stdlib.h>
 #include <ctype.h>
 #include <float.h>
+#include <limits.h>
 #include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
+#define LINE_BUFFER_SIZE 1024
 
-// literally just gonna skip every field that has a """, that field counts as non-numeric so it wont be used for any arithmatic 
-
-char *clean_crlf(char *line){
-    for (int i = 0; line[i] != '\0'; i++) {
-        if (line[i] == '\r') {
+char *clean_crlf(char *line)
+{
+    for (int i = 0; line[i] != '\0'; i++)
+    {
+        if (line[i] == '\r')
+        {
             line[i] = '\0';
             break;
-            }
+        }
     }
     return line;
 }
 
-char *processline(char **str) {
+// literally just gonna skip every field that has a """, that field counts as
+// non-numeric so it wont be used for any arithmatic
+char *processline(char **str)
+{
     char *start;
     // if its a starting quote
-    // go until end quote and skip commas until the next fields so that we can avoid getting incorrect field values 
-    if (**str == '"') {
-        (*str)++;   
-        //printf(*str);   
-        //printf(**str);     
-        start = *str;       
-        while (**str != '"' && **str != '\0') {
+    // go until end quote and skip commas until the next fields so that we can
+    // avoid getting incorrect field values
+    if (**str == '"')
+    {
+        (*str)++;
+        start = *str;
+        while (**str != '"' && **str != '\0')
+        {
             (*str)++;
             //
         }
-        
-        //skip until end quote
-        if (**str == '"') {
+
+        // skip until end quote
+        if (**str == '"')
+        {
             **str = '\0';
-            (*str)++;     
+            (*str)++;
         }
-        if (**str == ',') {
+        if (**str == ',')
+        {
             (*str)++;
         }
 
@@ -48,16 +56,17 @@ char *processline(char **str) {
     // go through until next comma or end of line
 
     start = *str;
-    //printf(*str);
-    while (**str != ',' && **str != '\0') {
-        //by char
+    while (**str != ',' && **str != '\0')
+    {
+        // by char
         (*str)++;
     }
 
-    if (**str == ',') {
-        
+    if (**str == ',')
+    {
+
         **str = '\0';
-        (*str)++;          
+        (*str)++;
     }
 
     return start;
@@ -72,7 +81,7 @@ void fields_flag_display(char *fileName)
 
     if (file == NULL)
     {
-        printf("issue opening file\n");
+        fprintf(stderr, "issue opening file\n");
         return; // this is a void function
     }
 
@@ -92,17 +101,20 @@ void fields_flag_display(char *fileName)
 int records_flag_display(char *fileName)
 { // -r //count # of lines in file
     FILE *file = fopen(fileName, "r");
-    
-    if (!file){
+
+    if (!file)
+    {
         return EXIT_FAILURE;
     }
 
     int count = 0;
     int ch;
 
-    while((ch = fgetc(file)) != EOF){
-        if (ch == '\n'){
-            count = count + 1; 
+    while ((ch = fgetc(file)) != EOF)
+    {
+        if (ch == '\n')
+        {
+            count = count + 1;
         }
     }
     fclose(file);
@@ -116,12 +128,12 @@ int header_flag_display(char *fieldName, char *fileName)
     // reusing min/max/mean funct structure and file handling behavior
 
     FILE *file = fopen(fileName, "r");
-    char line[1024];
+    char line[LINE_BUFFER_SIZE];
     int retIndex = 0;
 
     if (file == NULL)
     {
-        printf("issue opening file\n");
+        fprintf(stderr, "issue opening file\n");
         return EXIT_FAILURE;
     }
     while (fgets(line, sizeof(line), file))
@@ -151,17 +163,17 @@ int header_flag_display(char *fieldName, char *fileName)
 double max_field_display(int field, char *fileName)
 {
     FILE *file = fopen(fileName, "r");
-    char line[1024];
+    char line[LINE_BUFFER_SIZE];
     double max = -DBL_MAX;
 
     if (file == NULL)
     {
-        printf("issue opening file\n");
+        fprintf(stderr, "issue opening file\n");
         exit(EXIT_FAILURE);
     }
     while (fgets(line, sizeof(line), file))
     {
-        clean_crlf(line); 
+        clean_crlf(line);
         char *cur = line;
         char *input = processline(&cur);
         // isolate correct field
@@ -174,19 +186,22 @@ double max_field_display(int field, char *fileName)
 
                 char *ptr;
                 double val = strtod(input, &ptr);
-                if (ptr != input){
-                    if (val > max){
-                    max = val;
+                if (ptr != input)
+                {
+                    if (val > max)
+                    {
+                        max = val;
                     }
                 }
                 break;
             }
             currentField++;
-        input = processline(&cur);
+            input = processline(&cur);
         }
     }
     fclose(file);
-    if (max == -DBL_MAX){
+    if (max == -DBL_MAX)
+    {
         printf("Field contained no numbers.\n");
         exit(EXIT_FAILURE);
     }
@@ -198,43 +213,47 @@ double max_field_display(int field, char *fileName)
 double min_field_display(int field, char *fileName)
 {
     FILE *file = fopen(fileName, "r");
-    char line[1024];
+    char line[LINE_BUFFER_SIZE];
     double min = DBL_MAX;
     if (file == NULL)
     {
-        printf("issue opening file\n");
+        fprintf(stderr, "issue opening file\n");
         exit(EXIT_FAILURE);
     }
     while (fgets(line, sizeof(line), file))
     {
-      clean_crlf(line);
-      char *cur = line;
-      char *input = processline(&cur);
-      // isolate correct field
-      int currentField = 0;
-      while (input) {
-        if (currentField == field) {
-          char *ptr;
-          double val = strtod(input, &ptr);
-          if (ptr != input) {
-            if (val < min) {
-              min = val;
+        clean_crlf(line);
+        char *cur = line;
+        char *input = processline(&cur);
+        // isolate correct field
+        int currentField = 0;
+        while (input)
+        {
+            if (currentField == field)
+            {
+                char *ptr;
+                double val = strtod(input, &ptr);
+                if (ptr != input)
+                {
+                    if (val < min)
+                    {
+                        min = val;
+                    }
+                }
+                break;
             }
-          }
-          break;
-        }
-        currentField++;
-        input = processline(&cur);
+            currentField++;
+            input = processline(&cur);
         }
     }
 
     fclose(file);
 
-    if (min == DBL_MAX) {
-      printf("field contained no numbers\n");
-      return EXIT_FAILURE;
+    if (min == DBL_MAX)
+    {
+        printf("field contained no numbers\n");
+        return EXIT_FAILURE;
     }
-
 
     return min;
 
@@ -244,38 +263,42 @@ double mean_field_display(int field, char *fileName)
 {
 
     FILE *file = fopen(fileName, "r");
-    char line[1024];
+    char line[LINE_BUFFER_SIZE];
     double total = 0;
     int count = 0;
     if (file == NULL)
     {
-        printf("issue opening file\n");
+        fprintf(stderr, "issue opening file\n");
         exit(EXIT_FAILURE);
     }
     while (fgets(line, sizeof(line), file))
     {
-      clean_crlf(line);
-      char *cur = line;
-      char *input = processline(&cur);
-      int currentField = 0;
-      while (input) {
-        if (currentField == field) {
-          char *ptr;
-          double val = strtod(input, &ptr);
-          if (ptr != input) {
-            total += val;
-            count++;
-          }
+        clean_crlf(line);
+        char *cur = line;
+        char *input = processline(&cur);
+        int currentField = 0;
+        while (input)
+        {
+            if (currentField == field)
+            {
+                char *ptr;
+                double val = strtod(input, &ptr);
+                if (ptr != input)
+                {
+                    total += val;
+                    count++;
+                }
 
-          break;
-        }
-        currentField++;
-        input = processline(&cur);
+                break;
+            }
+            currentField++;
+            input = processline(&cur);
         }
     }
     fclose(file);
 
-    if (count == 0){
+    if (count == 0)
+    {
         printf("Field contained no numbers.\n");
         exit(EXIT_FAILURE);
     }
@@ -286,32 +309,35 @@ double mean_field_display(int field, char *fileName)
 void record_fields_value(char *fileName, int field, char *value)
 {
     FILE *file = fopen(fileName, "r");
-    char line[1024];
+    char line[LINE_BUFFER_SIZE];
 
     if (file == NULL)
     {
-        printf("issue opening file\n");
+        fprintf(stderr, "issue opening file\n");
         return; // void function
     }
 
     while (fgets(line, sizeof(line), file))
     {
-    clean_crlf(line);
-    char copy_line[1024]; // avoid corruption
-    strcpy(copy_line, line);
-    char *cur = line;
-    char *input = processline(
-          &cur); // double quotes since we MUST pass a string not a char
-    int curr = 0;
-    while (input != NULL) {
-        if (curr == field) {
-        if (strcmp(input, value) == 0) {
-            printf("%s\n", copy_line);
-        }
-        break; // so we dont already add fields unneccessarily
-        }
-        curr++;
-        input = processline(&cur);
+        clean_crlf(line);
+        char copy_line[LINE_BUFFER_SIZE]; // avoid corruption
+        strcpy(copy_line, line);
+        char *cur = line;
+        char *input = processline(
+            &cur); // double quotes since we MUST pass a string not a char
+        int curr = 0;
+        while (input != NULL)
+        {
+            if (curr == field)
+            {
+                if (strcmp(input, value) == 0)
+                {
+                    printf("%s\n", copy_line);
+                }
+                break; // so we dont already add fields unneccessarily
+            }
+            curr++;
+            input = processline(&cur);
         }
     }
     fclose(file);

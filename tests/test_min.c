@@ -18,6 +18,4 @@ Test(min,Age){
   run_min_test(testData, 1, "22");
 }
 
-Test(min, Negative_Values) { 
-  run_min_test("tests/testingdata/negative.csv", 1, "-20");
- }
+Test(min, Negative_Values) { run_min_test(negativeData, 1, "-20"); }
